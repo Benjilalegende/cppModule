@@ -1,4 +1,4 @@
-NAME        = Serialization
+NAME        = Identify
 CC            = c++
 AR            = ar rcs
 RM            = rm -f
