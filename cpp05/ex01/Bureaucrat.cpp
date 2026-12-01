@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: benji <benji@student.42.fr>                +#+  +:+       +#+        */
+/*   By: bribot <bribot@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:27:40 by benji             #+#    #+#             */
-/*   Updated: 2026/11/04 16:01:00 by benji            ###   ########.fr       */
+/*   Updated: 2026/11/29 16:42:11 by bribot           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ Bureaucrat::~Bureaucrat()
 
 }
 
-Bureaucrat::Bureaucrat() : Name("NONE"), Grade(150)
+Bureaucrat::Bureaucrat()
 {
 
 }
@@ -59,14 +59,14 @@ void	Bureaucrat::increment()
 {
 	if (this->Grade - 1 <= 0)
 		throw Bureaucrat::GradeTooHighException();
-	this->Grade++;
+	this->Grade--;
 }
 
 void	Bureaucrat::decrement()
 {
 	if (this->Grade + 1 >= 151)
 		throw Bureaucrat::GradeTooLowException();
-	this->Grade--;
+	this->Grade++;
 }
 
 std::ostream &operator<<(std::ostream &o, Bureaucrat& to_put)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   AForm.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: benji <benji@student.42.fr>                +#+  +:+       +#+        */
+/*   By: bribot <bribot@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 16:30:52 by benji             #+#    #+#             */
-/*   Updated: 2026/11/04 16:01:36 by benji            ###   ########.fr       */
+/*   Updated: 2026/11/09 15:16:17 by bribot           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ class AForm
 	AForm();
 	AForm(AForm& to_copy);
 	AForm& operator=(AForm& to_assign);
-	~AForm();
+	virtual ~AForm() = 0;
 
 	//GETERS
 

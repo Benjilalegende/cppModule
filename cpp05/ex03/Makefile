@@ -1,4 +1,4 @@
-NAME        = Bureaucrat3
+NAME        = Bureaucrat4
 CC            = c++
 AR            = ar rcs
 RM            = rm -f

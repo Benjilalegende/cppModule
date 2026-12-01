@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: benji <benji@student.42.fr>                +#+  +:+       +#+        */
+/*   By: bribot <bribot@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/25 15:27:40 by benji             #+#    #+#             */
-/*   Updated: 2026/11/04 18:22:47 by benji            ###   ########.fr       */
+/*   Updated: 2026/11/29 16:42:24 by bribot           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	Bureaucrat::GetGrade() const
 	return (this->Grade);
 }
 
-std::string Bureaucrat::GetName()
+std::string Bureaucrat::GetName() const
 {
 	return (this->Name);
 }
@@ -59,14 +59,14 @@ void	Bureaucrat::increment()
 {
 	if (this->Grade - 1 <= 0)
 		throw Bureaucrat::GradeTooHighException();
-	this->Grade++;
+	this->Grade--;
 }
 
 void	Bureaucrat::decrement()
 {
 	if (this->Grade + 1 >= 151)
 		throw Bureaucrat::GradeTooLowException();
-	this->Grade--;
+	this->Grade++;
 }
 
 std::ostream &operator<<(std::ostream &o, Bureaucrat& to_put)
@@ -96,12 +96,12 @@ void	Bureaucrat::executeForm(AForm const & form) const
 	}
 	catch (AForm::GradeTooLowException &e)
 	{
-				std::cout << "NULOS" << std::endl;
+				std::cout << "grade is to low" << std::endl;
 		return ;
 	}
 	catch (AForm::GradeTooHighException &e)
 	{
-		std::cout << "NULOS" << std::endl;
+		std::cout << "grade is to hight" << std::endl; //n est pas cense arriver
 		return ;
 	}
 	catch (AForm::FormNotSignedException &e)
